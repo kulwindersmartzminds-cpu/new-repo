@@ -1,0 +1,183 @@
+<style>
+.compare-wrapper{
+  max-width:1200px;
+  margin:60px auto;
+  padding:20px;
+}
+
+.compare-title{
+  text-align:center;
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:40px;
+}
+
+.compare-grid{
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:20px;
+}
+
+.compare-card{
+  border:1px solid #ddd;
+  padding:20px;
+  background:#fff;
+}
+
+.compare-card img{
+  width:100%;
+  height:auto;
+}
+
+.compare-card h3{
+  font-size:18px;
+  margin:10px 0;
+}
+
+.price{
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.spec{
+  border-top:1px solid #eee;
+  padding:10px 0;
+}
+
+.spec summary{
+  cursor:pointer;
+  font-weight:600;
+}
+
+.shop-btn{
+  display:block;
+  text-align:center;
+  background:#2d5f9a;
+  color:#fff;
+  padding:12px;
+  margin-top:15px;
+  text-decoration:none;
+}
+
+@media(max-width:768px){
+  .compare-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+<div class="compare-wrapper">
+  <div class="compare-title">
+    {{ section.settings.heading }}
+  </div>
+
+  <div class="compare-grid">
+
+    {% for block in section.blocks %}
+      {% assign product = all_products[block.settings.product] %}
+
+      {% if product != blank %}
+      <div class="compare-card">
+
+        <img src="{{ product.featured_image | image_url: width:500 }}" alt="{{ product.title }}">
+
+        <h3>{{ product.title }}</h3>
+
+        <div class="price">
+          {{ product.price | money }}
+        </div>
+
+        <p>{{ product.description | strip_html | truncate: 120 }}</p>
+
+        <div class="spec">
+          <details>
+            <summary>Frame</summary>
+            <p>{{ block.settings.frame }}</p>
+          </details>
+        </div>
+
+        <div class="spec">
+          <details>
+            <summary>Suspension</summary>
+            <p>{{ block.settings.suspension }}</p>
+          </details>
+        </div>
+
+        <div class="spec">
+          <details>
+            <summary>Drivetrain</summary>
+            <p>{{ block.settings.drivetrain }}</p>
+          </details>
+        </div>
+
+        <div class="spec">
+          <details>
+            <summary>Brakes</summary>
+            <p>{{ block.settings.brakes }}</p>
+          </details>
+        </div>
+
+        <a href="{{ product.url }}" class="shop-btn">
+          Shop Now
+        </a>
+
+      </div>
+      {% endif %}
+
+    {% endfor %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Compare Bikes",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "COMPARE THIS BIKE"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Bike",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "text",
+          "id": "frame",
+          "label": "Frame Details"
+        },
+        {
+          "type": "text",
+          "id": "suspension",
+          "label": "Suspension Details"
+        },
+        {
+          "type": "text",
+          "id": "drivetrain",
+          "label": "Drivetrain Details"
+        },
+        {
+          "type": "text",
+          "id": "brakes",
+          "label": "Brakes Details"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Compare Bikes"
+    }
+  ]
+}
+{% endschema %}

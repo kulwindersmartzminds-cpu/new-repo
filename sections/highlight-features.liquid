@@ -1,0 +1,228 @@
+<style>
+    .box {
+        background-color:#f5f5f5;
+    text-align:center;
+    padding:60px 0 60px 0 ;
+    }
+    {% comment %} .box span{
+         
+    text-align:center;
+    max-width:300px;
+    padding:10px;
+
+     border-radius:20px;
+     justify-self:center;
+     color:linear-gradient(90deg,blue,skyblue);
+    } {% endcomment %}
+
+#des{
+    color: #fb73f7; 
+  background-image: linear-gradient(45deg,rgb(8, 65, 252),rgb(0, 17, 255) 50%,rgb(0, 174, 255) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;  
+  color: transparent;
+  -webkit-text-fill-color: transparent; 
+  
+}
+#des, .box0{
+  display: inline-block;
+  {% comment %} margin-bottom:50px; {% endcomment %}
+  padding:10px;
+  border-radius:20px;
+  font-weight: bolder;
+  font-size: large;
+} 
+.ok {
+  background-image: linear-gradient(
+    45deg,
+    rgb(8, 65, 252),
+    rgb(0, 17, 255) 50%,
+    rgb(0, 174, 255) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+   
+   
+}
+ .thoda-chota {
+    display: flex;
+    justify-content: space-evenly;
+    margin:30px;
+}
+
+
+#image{
+height:75px;
+width:75px;
+ 
+}
+
+.bada {
+    border: none;
+    border-radius: 30px;
+    padding: 50px 70px;
+    width: 1210px;
+    height: 530px;
+    display: inline-block;
+    background-color: white;
+    box-shadow: 0 34px 100px gray;
+    margin: 40px;
+}
+
+
+.A {
+border:1px solid #effaff;
+border-radius:10px;
+padding: 25px 60px 50px 20px;
+margin: 0 10px;
+background-color:#effaff;
+height:200px;
+width:330px;
+}
+#AA {
+font-size:16px;
+padding-bottom:20px;
+font-weight:bold;
+text-align:left;
+}
+.first{
+font-size:20px;
+padding: 20px 0 20px 0;
+text-align:left;
+}
+.second {
+border:1px solid #effaff;
+border-radius:15px;
+padding:15px;
+margin:  19px;
+background-color:#effaff;
+font-size:17px;
+}
+.box0 img{
+width:10px;
+}
+
+ 
+
+.box0 {
+  display: flex;
+  justify-content: center;   /* center horizontally */
+  align-items: center;       /* align in straight line vertically */
+  gap: 8px;                  /* space between image & text */
+}
+
+.box0 h2 {
+  margin: 0;
+  border: 2px solid #000;
+  padding: 10px 20px;
+}
+@media (max-width: 1024px) {
+ .bada {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .thoda-chota {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .A {
+    width: 100%;
+    height: auto;
+    margin: 10px 0;
+  }
+   
+</style>
+
+<div class="box">
+  <div class="box0">
+  <img src="{{ section.settings.image0 | image_url}}" alt="">
+  <span id="des">   {{ section.settings.text }}</span>
+  </div>
+  <h1>{{ section.settings.title }}</h1>     
+ 
+<div class="bada">
+  
+    <p class="first">{{ section.settings.text3 }}</p>
+    <div class="thoda-chota">
+  {% for block in section.blocks %}
+    <div class="A">
+      {% if block.settings.image %}
+        <img id="image" src="{{ block.settings.image | image_url }}" alt="">
+      {% endif %}
+      <p id="AA"> {{ block.settings.text2 }}</p>
+    </div>
+  {% endfor %}
+</div>
+<p class="second">{{ section.settings.text4 }}</p>
+</div>
+    
+ 
+
+{% schema %}
+{
+  "name": "Highlight Features",
+  "settings": [
+      {
+          "type": "text",
+          "id": "text",
+          "label": "TEXT"
+        },
+      {
+          "type": "html",
+          "id": "title",
+          "label": "Title"
+        },
+         {
+          "type": "text",
+          "id": "text3",
+          "label": "Text 3"
+        }, 
+         {
+          "type": "text",
+          "id": "text4",
+          "label": "Text 4"
+        }, 
+        {
+          "type":"image_picker",
+          "id":"image0",
+          "label":"image"
+      }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Highlight Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text2",
+          "label": "Text 2"
+        }
+    ]
+}
+     
+  ],
+  "presets": [
+    {
+      "name": "Highlight features",
+      "blocks": [
+        {
+          "type": "highlight"
+        } 
+         
+      ]
+    }
+  ]
+}
+{% endschema %}

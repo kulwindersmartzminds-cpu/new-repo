@@ -1,0 +1,167 @@
+<div class="firrst">
+  <div class="seccond">
+    <div><img src="{{ section.settings.image | image_url}}"></div>
+    <div>
+      <p class="ok"><b>{{ section.settings.text }}</b></p>
+    </div>
+  </div>
+
+  <div class="heading">
+    <h2>{{ section.settings.text2 }}</h2>
+  </div>
+
+  <div class="video-section">
+
+    {% for block in section.blocks %}
+      <div class="video-container">
+        {% if block.settings.video != blank %}
+          <iframe
+            src="https://www.youtube.com/embed/{{ block.settings.video.id }}"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          >
+          </iframe>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+  </div>
+
+  <div class="thiird">
+    <p>{{ section.settings.text3 }}</p>
+  </div>
+</div>
+
+<style>
+    .firrst {
+      padding :50px;
+    
+    background-color:#1d6dfd14;
+    }
+  .seccond img {
+  height:auto;
+  width:10px;
+  }
+
+  .seccond {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+  }
+
+  .seccond p{
+  font-size:18px;
+  font-weight:bold;
+  padding:10px
+  }
+  .heading {
+  text-align:center;
+  margin-top:30px;
+  margin-bottom:40px
+  }
+
+  .video-section {
+    display: flex;
+    justify-content: center;
+    gap:3%;
+    height:300px;
+  }
+
+  .video-container {
+    width: 300px; /* fixed width so not full width */
+    position: relative;
+    padding-bottom: 170px; /* maintains ratio */
+  }
+
+  .video-container iframe {
+    position: absolute;
+    width: 100%;
+    height: 300px;
+    left: 0;
+    top: 0;
+    border-radius:20px;
+  }
+  .thiird {
+ display:flex;
+ justify-content:center;
+ margin:20px 12% 20px 12%;
+  background: linear-gradient(135deg,#0360d9,#00c9f7);
+  border-radius:10px;
+   
+  }
+
+  .thiird p {
+  padding: 20px;
+  color:white;
+  }
+@media(max-width:1024px){
+.video-container iframe {
+    position: absolute;
+    width:100%;
+    height: auto;
+    left: 0;
+    top: 0;
+    border-radius:20px;
+  }
+.video-section {
+    display: grid;
+    justify-content: center;
+    gap:20px;
+    height:auto;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Video Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "html",
+      "id": "text2",
+      "label": "Text2"
+    },
+    {
+      "type": "text",
+      "id": "text3",
+      "label": "Text3"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video Block",
+      "settings": [
+        {
+          "type": "video_url",
+          "id": "video",
+          "label": "Video URL",
+          "accept": ["youtube","vimeo"]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Section",
+      "blocks": [
+        {
+          "type": "video"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

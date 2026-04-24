@@ -1,0 +1,174 @@
+{% style %}
+.slider-image {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.slide {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slideimg {
+    flex: 0 0 25%;   /* 4 per row */
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+.slideimg img {
+    width: 100%;
+    display: block;
+}
+
+.btn {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 5;
+}
+
+.prev, .next {
+    font-size: 30px;
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+{% endstyle %}
+
+<div class="slider-image">
+
+    <div class="btn">
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+
+    <div class="slide">
+        {% for block in section.blocks %}
+            {% if block.settings.image != blank %}
+                <div class="slideimg">
+                    <img src="{{ block.settings.image | image_url }}" alt="">
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+</div>
+{% schema %}
+{
+"name": "Slider",
+"settings": [],
+"blocks": [
+    {
+    "type":"slider",
+    "name":"slider block",
+    "settings":[
+                {
+                 "type": "image_picker",
+                 "id": "image",
+                 "label": "Image"
+                  }
+      ]
+   }
+],
+
+"presets": [
+    {
+    "name":"Slider",
+    "blocks": [
+        {
+        "type": "slider"
+        }
+      ]
+   }
+]
+
+}
+{% endschema %}
+
+<script>
+
+const track = document.querySelector(".slide");
+const slider = document.querySelector(".slider-image");
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+
+let slides = document.querySelectorAll(".slideimg");
+let visibleSlides = 4;
+let index = visibleSlides;
+let autoPlay;   // 🔥 interval store karne ke liye
+
+// 🔥 Clone first & last slides
+for (let i = 0; i < visibleSlides; i++) {
+    let firstClone = slides[i].cloneNode(true);
+    let lastClone = slides[slides.length - 1 - i].cloneNode(true);
+
+    track.appendChild(firstClone);
+    track.insertBefore(lastClone, track.firstChild);
+}
+
+track.style.transform = `translateX(-${25 * visibleSlides}%)`;
+
+function updateSlider() {
+    track.style.transition = "0.5s ease-in-out";
+    track.style.transform = `translateX(-${25 * index}%)`;
+}
+
+// Next
+function nextSlide() {
+    index++;
+    updateSlider();
+}
+
+// Prev
+function prevSlide() {
+    index--;
+    updateSlider();
+}
+
+nextBtn.addEventListener("click", nextSlide);
+prevBtn.addEventListener("click", prevSlide);
+
+// 🔥 Reset after clone
+track.addEventListener("transitionend", () => {
+    let allSlides = document.querySelectorAll(".slideimg");
+
+    if (index >= allSlides.length - visibleSlides) {
+        track.style.transition = "none";
+        index = visibleSlides;
+        track.style.transform = `translateX(-${25 * index}%)`;
+    }
+
+    if (index <= 0) {
+        track.style.transition = "none";
+        index = allSlides.length - (visibleSlides * 2);
+        track.style.transform = `translateX(-${25 * index}%)`;
+    }
+});
+
+// 🔥 Autoplay Start Function
+function startAutoPlay(){
+    autoPlay = setInterval(() => {
+        nextSlide();
+    }, 3000);
+}
+
+// 🔥 Stop Autoplay
+function stopAutoPlay(){
+    clearInterval(autoPlay);
+}
+
+// Start autoplay
+startAutoPlay();
+
+// 🔥 Hover Pause
+slider.addEventListener("mouseenter", stopAutoPlay);
+slider.addEventListener("mouseleave", startAutoPlay);
+
+</script>

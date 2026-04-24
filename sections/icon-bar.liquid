@@ -1,0 +1,115 @@
+{% style %}
+  .single img {
+   width: 50px;
+  }
+ 
+.max-box {
+    padding: 50px;
+    background: linear-gradient(180deg, #07070754, transparent);
+}
+
+  .main-box1 {
+    display: flex;
+    justify-content: space-evenly;
+     position:relative;
+      
+    
+}
+
+.main-box1::before {
+    height: 4px;
+    width: 55%;
+    content: "";
+    background-color: black;
+    position: absolute;
+    top: 50%;
+}
+
+.imagebox {
+    display: flex;
+    justify-content: center;
+}
+ 
+.single p {
+    font-size: 25px;
+    margin: 0;
+    max-width: 187px;
+    text-align: center;
+}
+.single {
+    box-shadow: 0px 0px 10px 0px gray;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    position:relative;
+    background-color:white;
+}
+
+@media(max-width:767px){
+    .main-box1 {
+    display:flex;
+    flex-direction: column;
+    gap:35px;
+    align-items: center;
+}
+.main-box1::before {
+  display: none;
+}
+}
+{% endstyle %}
+<div class="max-box">
+<div class="main-box1">
+    
+ 
+        {% for block in section.blocks %}
+        <div class="single">
+           {% if block.settings.image != blank %}
+            <div class="imagebox">
+              <img src="{{ block.settings.image | image_url }}" alt="">  
+            </div>
+            {% endif %}
+
+            {% if block.settings.title != blank %}
+            <p>{{ block.settings.title }}</p>
+            {% endif %}
+       </div>
+      
+    {% endfor %}
+ </div>
+</div>
+{% schema %}
+{
+  "name": "Icon bar section",
+  "settings": [],
+   "blocks": [
+    {
+      "name": "icon-bar",
+      "type": "icon",
+      "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+}
+   ],
+  "presets": [
+    {
+      "name": "Icon bar section",
+      "blocks":[
+        {
+        "type":"icon"
+        }
+      ]
+    }
+
+  ]
+}
+{% endschema %}

@@ -1,0 +1,79 @@
+ 
+
+
+
+{% assign collection = collections[section.settings.collection] %}
+
+{% if collection %}
+  <div class="product-section">
+    
+    <h2>{{ collection.title }}</h2>
+
+    {% for product in collection.products %}
+      <div class="product-card">
+        <h3>{{ product.title }}</h3>
+
+        <img 
+          src="{{ product.featured_image | image_url: width: 300 }}" 
+          alt="{{ product.title }}"
+        >
+
+        <p>{{ product.price | money }}</p>
+      </div>
+    {% endfor %}
+
+  </div>
+{% else %}
+  <p>Please select a collection</p>
+{% endif %}
+
+
+
+<style>
+.product-section {
+  padding: 20px;
+  text-align: center;
+}
+.product-section img {
+  max-width: 300px;
+  margin: 10px 0;
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "Product Display",
+  "settings": [
+      {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Display"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+    var products = {{ collection.products | json }};
+
+    // optional: sirf useful data nikalo (recommended)
+    var formattedProducts = products.map(function(p) {
+      return {
+        id: p.id,
+        title: p.title,
+        price: p.price,
+        handle: p.handle,
+        image: p.featured_image
+      };
+    });
+
+    // save in localStorage
+    localStorage.setItem("myCollectionProducts", JSON.stringify(formattedProducts));
+    console.log("Saved to localStorage", formattedProducts);
+  </script>

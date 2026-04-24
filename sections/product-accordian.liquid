@@ -1,0 +1,79 @@
+<div class="product-accordion">
+  {% for block in section.blocks %}
+    
+    <div class="specs">
+      <details>
+        <summary>{{ block.settings.head }}</summary>
+        <p>{{ block.settings.description }}</p>
+      </details>
+    </div>
+    
+
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Product Accordion",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Accordion Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "head",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Product Accordion"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+ .product-accordion {
+    max-width: 750px;
+    margin-left: 262px;
+}
+ 
+.product-accordion summary {
+  cursor: pointer; 
+  font-weight: 600;
+  position: relative;
+ 
+}  
+ 
+.product-accordion summary::after {
+  content: ">";
+  position: absolute;
+  right: 0;
+  transform: rotate(90deg);
+   background-color: #cccccc5c;
+    padding: 10px;
+    border-radius: 150px;  
+  
+}
+  
+.product-accordion details[open] summary::after {
+  content: "<";
+   transform: rotate(90deg);
+}
+
+  .specs {
+    border-bottom: 1px solid black;
+}
+</style>
+

@@ -1,0 +1,231 @@
+{% comment %} {% style %}
+  .img1 {
+    width: 400px;
+    height: auto;
+}
+
+.collection-box {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    margin: 100px 20px;
+}
+.collections {
+  position:relative;
+}
+
+.col1 {
+    text-align: center;
+    font-size: 35px;
+    box-shadow: 0px 0px 10px 0px gray;
+}
+ 
+
+.link1 {
+    text-align: center;
+    font-size: 35px;
+    box-shadow: 0px 0px 10px 0px gray;
+    position: absolute;
+    background-color: white;
+    bottom: 0%;
+    width: 80%;
+    transform: translate(-50%, 50%);
+    border-radius: 10px;
+    left: 50%;
+}
+{% endstyle %} {% endcomment %}
+
+
+{% style %}
+
+.img1 img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    display: block;
+}
+
+.collection-box {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    margin: 100px 20px;
+    flex-wrap: wrap;
+}
+
+.collections {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+}
+
+.col1 {
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 0px 0px 10px 0px gray;
+    display:none;
+}
+
+
+.link1 {
+    text-align: center;
+    font-size: 35px;
+    position: absolute;
+    bottom: 0%;
+    width: 80%;
+    transform: translate(-50%, 50%);
+    border-radius: 10px;
+    left: 50%;
+}
+
+.link1 a {
+    text-decoration: none;
+    color: black;
+    background: white;
+    box-shadow: 0px 0px 10px 0px gray;
+    padding: 10px 50px;
+    border-radius: 10px;
+       transition: all ease 0.5s
+}
+.link1 a:hover {
+  background-color:black;
+  color:white;
+ 
+
+}
+
+/* -------- Tablet -------- */
+
+@media screen and (max-width: 1024px){
+
+.collection-box{
+    gap:50px;
+}
+
+.col1{
+    font-size:28px;
+}
+
+.link1{
+    font-size:28px;
+}
+
+}
+
+/* -------- Mobile -------- */
+
+@media screen and (max-width: 767px){
+
+.collection-box{
+    flex-direction:column;
+    align-items:center;
+    gap:60px;
+}
+
+.collections{
+    max-width:90%;
+}
+
+.col1{
+    font-size:22px;
+}
+
+.link1{
+    font-size:22px;
+    width:85%;
+}
+
+}
+
+/* -------- Small Mobile -------- */
+
+@media screen and (max-width: 480px){
+
+.col1{
+    font-size:18px;
+
+}
+
+.link1{
+    font-size:18px;
+    padding:8px;
+}
+
+}
+
+{% endstyle %}
+
+
+
+<div class="collection-box">
+    
+{% for block in section.blocks %}
+    <div class="collections">
+        {% if block.settings.text != blank %}
+        <div class="col1">
+          <p>{{ block.settings.text }}</p>
+        </div>
+        {% endif %}
+        
+        {% if block.settings.image != blank %}
+        <div class="img1">
+          <img src="{{ block.settings.image | image_url }}" alt="">
+        </div>
+        {% endif %}
+
+        {% if block.settings.text1 != blank and block.settings.link != blank %}
+        <div class="link1">
+          <a href="{{ block.settings.link }}">{{ block.settings.text1 }}</a>
+        </div>
+        {% endif %}
+        </div>
+{% endfor %}
+
+</div>
+
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [],
+  "blocks": [
+    {
+      "name": "collection",
+      "type": "collection-grid",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text1",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+
+    {
+    "name": "Collection grid",
+    "blocks": [
+        {
+        "type":"collection-grid",
+        }
+    ]
+    }
+  ]
+}
+{% endschema %}

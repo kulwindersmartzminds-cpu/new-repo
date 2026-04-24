@@ -1,0 +1,128 @@
+{% if product %}
+<div class="product-metafields">
+
+  {% if product.metafields.custom.collection != blank %}
+    <p><strong>Collection:</strong> 
+      {{ product.metafields.custom.collection.value.title }}
+    </p>
+  {% endif %}
+
+  {% if product.metafields.custom.link != blank %}
+    <p><strong>Link:</strong> 
+      <a href="{{ product.metafields.custom.link.value }}" target="_blank">
+        {{ product.metafields.custom.link.value }}
+      </a>
+    </p>
+  {% endif %}
+
+  {% if product.metafields.custom.date_and_time != blank %}
+    <p><strong>Date & Time:</strong> 
+      {{ product.metafields.custom.date_and_time.value | date: "%B %d, %Y %I:%M %p" }}
+    </p>
+  {% endif %}
+
+  {% if product.metafields.custom.video != blank %}
+    <p><strong>Video:</strong></p>
+    <video controls width="400">
+      <source src="{{ product.metafields.custom.video.value | file_url }}">
+    </video>
+  {% endif %}
+
+  {% if product.metafields.custom.file_any_type != blank %}
+    <p><strong>File:</strong> 
+      <a href="{{ product.metafields.custom.file_any_type.value | file_url }}" target="_blank">
+        Download File
+      </a>
+    </p>
+  {% endif %}
+
+  {% if product.metafields.custom.email != blank %}
+    <p><strong>Email:</strong> 
+      <a href="mailto:{{ product.metafields.custom.email }}">
+        {{ product.metafields.custom.email }}
+      </a>
+    </p>
+  {% endif %}
+
+  {% if product.metafields.custom.choice_list != blank %}
+    <p><strong>Choice:</strong> 
+      {{ product.metafields.custom.choice_list }}
+    </p>
+  {% endif %}
+
+  {% if product.metafields.custom.rich_text != blank %}
+    <div>
+      <strong>Rich Text:</strong>
+      {{ product.metafields.custom.rich_text | metafield_tag }}
+    </div>
+  {% endif %}
+
+  {% if product.metafields.custom.image != blank %}
+    <p><strong>Image:</strong></p>
+    <img src="{{ product.metafields.custom.image.value | image_url }}" width="300">
+  {% endif %}
+
+  {% if product.metafields.custom.integer_type != blank %}
+    <p><strong>Integer:</strong> 
+      {{ product.metafields.custom.integer_type }}
+    </p>
+  {% endif %}
+
+  {% if product.metafields.custom.side_box_title != blank %}
+    <div class="side-box">
+      <h3>{{ product.metafields.custom.side_box_title }}</h3>
+
+      {% if product.metafields.custom.side_box_text != blank %}
+        <p>{{ product.metafields.custom.side_box_text }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if product.metafields.reviews.product_rating != blank %}
+    <p><strong>Rating:</strong> 
+      {{ product.metafields.reviews.product_rating.value }} ⭐
+    </p>
+  {% endif %}
+
+  {% if product.metafields.reviews.product_rating_count != blank %}
+    <p><strong>Rating Count:</strong> 
+      {{ product.metafields.reviews.product_rating_count }}
+    </p>
+  {% endif %}
+
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Metafields",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product Metafields",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.product-metafields {
+  margin-top: 40px;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+.product-metafields p {
+  margin-bottom: 12px;
+}
+
+.side-box {
+  background: #ffffff;
+  padding: 15px;
+  margin-top: 15px;
+  border: 1px solid #ddd;
+}
+</style>

@@ -1,0 +1,327 @@
+<style>
+.sofia-video-carousel {
+  padding: 80px 20px;
+}
+
+.sofia-video-carousel__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sofia-video-carousel__header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.sofia-video-carousel__title {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.sofia-video-carousel__description {
+  display: block;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.7;
+}
+
+/* SLIDER */
+
+.sofia-video-carousel__slider-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.sofia-video-carousel__slider {
+  display: flex;
+  {% comment %} gap: 24px; {% endcomment %}
+  transition: transform 0.4s ease;
+}
+
+.sofia-video-carousel__slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.sofia-video-carousel__slide video {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 20px 50px rgba(64, 64, 64, 0.48);
+  padding:10px;
+}
+
+/* NAVIGATION */
+
+.sofia-video-carousel__navigation {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.sofia-video-carousel__button {
+  pointer-events: all;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #96d0ff5c;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.sofia-video-carousel__button:hover {
+  transform: scale(1.1);
+}
+
+/* DESKTOP */
+
+@media (min-width: 768px) {
+  .sofia-video-carousel__slide {
+    flex: 0 0 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sofia-video-carousel__slide {
+    flex: 0 0 33.33%;
+  }
+}
+</style>
+
+<div class="sofia-section sofia-video-carousel"
+     style="background: {{ section.settings.backgroundColor }};">
+
+  <div class="sofia-video-carousel__container">
+
+    {% if section.blocks.size > 0 %}
+      <div class="sofia-video-carousel__header">
+        {% for block in section.blocks %}
+          {% case block.type %}
+
+            {% when 'sofia-title' %}
+              {% if block.settings.title != blank %}
+                <span class="sofia-video-carousel__title"
+                      style="color: {{ block.settings.titleColor }};
+                             font-weight: {{ block.settings.titleFontWeight }};
+                             font-size: {{ block.settings.titleFontSize }}px;">
+                  {{ block.settings.title }}
+                </span>
+              {% endif %}
+
+            {% when 'sofia-description' %}
+              {% if block.settings.description != blank %}
+                <span class="sofia-video-carousel__description"
+                      style="color: {{ block.settings.descriptionColor }};
+                             font-weight: {{ block.settings.descriptionFontWeight }};
+                             font-size: {{ block.settings.descriptionFontSize }}px;">
+                  {{ block.settings.description }}
+                </span>
+              {% endif %}
+
+          {% endcase %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="sofia-video-carousel__slider-wrapper">
+
+      <div class="sofia-video-carousel__slider">
+        {% for block in section.blocks %}
+          {% if block.type == 'sofia-video' and block.settings.videoFile != blank %}
+            <div class="sofia-video-carousel__slide">
+              {{
+                block.settings.videoFile
+                | video_tag:
+                  controls: true,
+                  autoplay: false,
+                  loop: false,
+                  muted: false,
+                  poster: block.settings.videoCover
+              }}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="sofia-video-carousel__navigation">
+        <button type="button"
+                class="sofia-video-carousel__button sofia-video-carousel__button--previous">
+          ‹
+        </button>
+
+        <button type="button"
+                class="sofia-video-carousel__button sofia-video-carousel__button--next">
+          ›
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+<script>
+(() => {
+  const section = document.currentScript.closest('.sofia-video-carousel');
+  const slider = section.querySelector('.sofia-video-carousel__slider');
+  const nextBtn = section.querySelector('.sofia-video-carousel__button--next');
+  const prevBtn = section.querySelector('.sofia-video-carousel__button--previous');
+
+  const slides = Array.from(slider.children);
+  if (!slides.length) return;
+
+  // Duplicate slides for seamless infinite loop
+  slides.forEach(slide => {
+    const clone = slide.cloneNode(true);
+    slider.appendChild(clone);
+  });
+
+  let index = 0;
+
+  function getSlideWidth() {
+    return slider.querySelector('.sofia-video-carousel__slide')
+      .getBoundingClientRect().width;
+  }
+
+  function moveToSlide() {
+    const slideWidth = getSlideWidth();
+    slider.style.transform = `translateX(-${index * slideWidth}px)`;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    index++;
+    moveToSlide();
+
+    if (index >= slides.length) {
+      setTimeout(() => {
+        slider.style.transition = "none";
+        index = 0;
+        moveToSlide();
+        slider.offsetHeight;
+        slider.style.transition = "transform 0.4s ease";
+      }, 400);
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (index <= 0) {
+      slider.style.transition = "none";
+      index = slides.length;
+      moveToSlide();
+      slider.offsetHeight;
+      slider.style.transition = "transform 0.4s ease";
+    }
+
+    index--;
+    moveToSlide();
+  });
+
+  window.addEventListener('resize', moveToSlide);
+})();
+</script>
+</div>
+
+{% schema %}
+{
+  "name": "Sofia - Video Carousel",
+  "settings": [
+    {
+      "type": "color",
+      "id": "backgroundColor",
+      "label": "Background color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "sofia-title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "color", "id": "titleColor", "label": "Title color" },
+        {
+          "type": "range",
+          "id": "titleFontSize",
+          "label": "Title font size",
+          "min": 14,
+          "max": 60,
+          "step": 1,
+          "default": 32
+        },
+        {
+          "type": "select",
+          "id": "titleFontWeight",
+          "label": "Title font weight",
+          "options": [
+            { "value": "400", "label": "Regular" },
+            { "value": "600", "label": "Semi Bold" },
+            { "value": "700", "label": "Bold" }
+          ],
+          "default": "600"
+        }
+      ]
+    },
+    {
+      "type": "sofia-description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "description", "label": "Description" },
+        { "type": "color", "id": "descriptionColor", "label": "Description color" },
+        {
+          "type": "range",
+          "id": "descriptionFontSize",
+          "label": "Description font size",
+          "min": 12,
+          "max": 40,
+          "step": 1,
+          "default": 16
+        },
+        {
+          "type": "select",
+          "id": "descriptionFontWeight",
+          "label": "Description font weight",
+          "options": [
+            { "value": "400", "label": "Regular" },
+            { "value": "500", "label": "Medium" },
+            { "value": "600", "label": "Semi Bold" }
+          ],
+          "default": "400"
+        }
+      ]
+    },
+    {
+      "type": "sofia-video",
+      "name": "Video",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "video",
+          "id": "videoFile",
+          "label": "Video file"
+        },
+        {
+          "type": "image_picker",
+          "id": "videoCover",
+          "label": "Cover image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sofia - Video Carousel"
+    }
+  ]
+}
+{% endschema %}

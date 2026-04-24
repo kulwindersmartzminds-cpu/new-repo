@@ -1,0 +1,64 @@
+{% style %}
+.container {
+display:flex;
+align-items:center;
+gap:10px;
+overflow:hidden;
+margin-top:10px; 
+}
+.container img {
+width:30%;
+height:350px; 
+border-radius:20px;
+overflow:hidden;
+
+}
+.first {
+  margin-left:20%;
+  overflow:hidden;
+}
+
+.second {
+  margin-right:10%;
+  overflow:hidden;
+}
+.container img:hover {
+  transform:scale(1.08);
+  transition:0.7s transform ease;
+  overflow:hidden;
+}
+
+
+{% endstyle %}
+
+<div class="container">
+  <img class="first" src="{{ section.settings.first-img | img_url: '' }}" alt="">
+  <img class="second" src="{{ section.settings.second-img | img_url: '' }}" alt="">
+ 
+</div>
+
+{% schema %}
+
+{"name": "two images",
+    "settings": [
+        {
+        "type":"image_picker",
+        "id":"first-img",
+        "label": "first img"
+    },
+    
+     {
+        "type":"image_picker",
+        "id":"second-img",
+        "label": "first img"
+    }
+    ],
+      "presets": 
+    [
+          {
+           "name": "two images"
+          }
+    ]
+}
+
+{% endschema %}

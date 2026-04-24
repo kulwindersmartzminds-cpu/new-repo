@@ -1,0 +1,307 @@
+<div class="process-section">
+  <div class="process1">
+    <div><img src="{{ section.settings.image | image_url }}" alt=""></div>
+    <div><p class="ok"><b>{{ section.settings.text }}</b></p></div>
+  </div>
+
+  <div class="title-section">
+    <h1>{{ section.settings.text2 }}</h1>
+  </div>
+
+  <div class="first-process">
+
+<div class="background-line">
+    {% for block in section.blocks %}
+      <div class="process-container">
+        {% if block.settings.image1 != blank %}
+          <div class="single-process">
+             <div class="picture"><img src="{{ block.settings.image1 | image_url }}" alt=""></div>
+             <div class="text-title">
+             <div class="title"><h4 class="ok">{{ block.settings.title }}</h4></div>
+             <div class="textarea"><p>{{ block.settings.text3}}</p></div>
+             </div>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+ </div>
+
+  </div>
+</div>
+
+<style>
+ {% comment %} .process-section{
+  
+  height:720px;
+  }
+   .process-section {
+  padding: 50px 0 50px 0;
+  }
+   .process1 img {
+  height:auto;
+  width:10px;
+  gap:5px
+  }
+
+  .process1 p {
+  font-size:18px;
+  padding:10px;
+
+  }
+   .process1{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:8px
+     
+  }
+  .title-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    text-align:center;
+    margin-bottom:50px
+}
+
+
+
+
+.first-process  {
+display:flex;
+justify-content:center;
+position:relative;
+
+}
+ 
+.background-line {
+display:flex;
+position:relative;
+justify-content:center;
+align-items:center;
+ gap:250px;
+}
+
+
+
+.background-line::before {
+ content:"";               
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 4px;
+  width: 80%;
+  background: #75b7fb;
+  z-index: 0;
+}
+
+.process-container {
+  width: 250px;
+  height: 250px;
+  z-index: 1;    
+}
+
+
+.textarea {
+    width: 345px;
+    padding:0;
+    font-size:16px;
+    
+}
+
+.title {
+
+width:400px;
+margin-bottom:20px;
+}
+@media (max-width: 1024px) {
+
+  .background-line {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .background-line::before {
+    display: none;   /* hide horizontal line */
+  }
+
+  .process-container {
+    margin-bottom: 40px;
+  }
+.picture {
+    display: flex;
+    justify-content: center;
+}
+ 
+ 
+} {% endcomment %}
+
+
+
+
+.process-section {
+  padding: 50px 20px;
+}
+
+.process1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.process1 img {
+  width: 10px;
+  height: auto;
+}
+
+.process1 p {
+  font-size: 18px;
+  padding: 10px;
+}
+
+.title-section {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin: 30px 0 50px;
+}
+
+.first-process {
+  display: flex;
+  justify-content: center;
+}
+
+.background-line {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 80px;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.background-line::before {
+  content: "";
+  position: absolute;
+  top: 106px;
+  left: 10%;
+  width: 80%;
+  height: 4px;
+  background: #75b7fb;
+  z-index: 0;
+}
+
+.process-container {
+  width: 250px;
+  text-align: center;
+  z-index: 1;
+}
+
+.picture {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  margin-bottom: 15px;
+}
+
+.textarea {
+  font-size: 16px;
+}
+
+ 
+@media (max-width: 1024px) {
+
+  .background-line {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .background-line::before {
+    display: none;
+  }
+  .title-section h1 {
+  font-size: 48px; 
+}
+
+}
+
+
+
+</style>
+
+{% schema %}
+{
+  "name": "Process Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "html",
+      "id": "text2",
+      "label": "Text2"
+    },
+    
+  ],
+  "blocks": [
+    {
+      "type": "process",
+      "name": "Process Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Image1",
+        },
+        {
+        
+    "type": "text",
+      "id": "text3",
+      "label": "Text3"
+
+        },
+        {
+        
+    "type": "text",
+      "id": "title",
+      "label": "title"
+
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Process Section",
+      "blocks": [
+        {
+          "type": "process"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
+
+
+
+
+
+
+ 
+

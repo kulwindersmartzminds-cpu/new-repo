@@ -1,0 +1,92 @@
+<style>
+.BOX{
+display:flex;
+justify-content:space-evenly;
+align-items:center;
+background:linear-gradient(90deg,blue,skyblue);
+height:100px;
+max-height:100px;
+}
+  .para-button img{
+    transition:all ease 0.3s;
+}
+ .para-button.active img{
+transform:rotate(180deg);
+
+}
+.a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#images {
+width:40px;
+height:40px;
+}
+
+#aaa {
+text-align: center;
+background:linear-gradient(90deg,blue,skyblue);
+color: white;
+margin:0;
+ 
+padding-bottom:40px;
+}
+
+</style>
+
+ <div class="div">
+<div class="BOX">
+  {% for block in section.blocks %}
+    <div class="a">
+      {% if block.settings.image %}
+        <img id="images" src="{{ block.settings.image | image_url }}" alt="">
+      {% endif %}
+      <p id="aa">{{ block.settings.text }}</p>
+    </div>
+  {% endfor %}
+  
+</div>
+<p id="aaa">{{ section.settings.text2 }}</p>
+</div>
+{% schema %}
+{
+  "name": "Highlight section",
+  "settings": [
+      {
+          "type": "text",
+          "id": "text2",
+          "label": "Text2"
+        }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Highlight Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Highlight section",
+      "blocks": [
+        {
+          "type": "highlight"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

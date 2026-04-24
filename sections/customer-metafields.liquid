@@ -1,0 +1,49 @@
+{% if customer %}
+  
+  {% if customer.metafields.custom.single_line_text != blank %}
+    <p>{{ customer.metafields.custom.single_line_text.value }}</p>
+  {% endif %}
+
+   {% if customer.metafields.custom.multi_line_text != blank %}
+    <p>{{ customer.metafields.custom.multi_line_text.value }}</p>
+  {% endif %}
+
+  {% if customer.metafields.custom.image != blank %}
+  <img src="{{ customer.metafields.custom.image | image_url: width: 400 }}">
+  {% endif %}
+
+   {% if customer.metafields.custom.email != blank %}
+    <p>{{ customer.metafields.custom.email.value }}</p>
+  {% endif %}
+
+ {% if customer.metafields.custom.video != blank %}
+  <video controls style="max-width:100%;height:auto;">
+    <source src="{{ customer.metafields.custom.video | file_url }}" type="video/mp4">
+  </video>
+{% endif %}
+
+{% if customer.metafields.custom.link != blank %}
+  <a href="{{ customer.metafields.custom.link.url }}">
+    {{ customer.metafields.custom.link.text }}
+  </a>
+{% endif %}
+
+
+
+{% endif %}
+
+
+{% schema %}
+{
+  "name": "Customer Metafields",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Customer Metafields",
+      "category": "Customer"
+    }
+  ]
+}
+{% endschema %}
